@@ -1,0 +1,131 @@
+
+#include "picture.h"
+#include "helper.h"
+#include <iostream>
+
+using namespace std;
+
+Picture img;
+
+int main()
+{
+    img.W = 300;
+    img.H = 600;
+
+    cout << "Q: quit\n";
+
+    bool running = true;
+int blockX = 100;
+int blockY = 0;
+int blockSize = 25;
+    while (running)
+    {
+        // Draw dark background
+        int y = 0;
+
+        while (y < img.H)
+        {
+            int x = 0;
+
+            while (x < img.W)
+            {
+                img.pic[y][x][0] = 20;
+                img.pic[y][x][1] = 20;
+                img.pic[y][x][2] = 20;
+
+                x++;
+            }
+
+            y++;
+        }
+
+        // Draw Tetris board
+        int cellSize = 25;
+
+        // Vertical lines
+        int x = 0;
+
+        while (x <= 250)
+        {
+            y = 0;
+
+            while (y <= 500)
+            {
+                img.pic[y][x][0] = 150;
+                img.pic[y][x][1] = 150;
+                img.pic[y][x][2] = 150;
+
+                y++;
+            }
+
+            x += cellSize;
+        }
+
+        // Horizontal lines
+        y = 0;
+// Draw first Tetris block
+ y = blockY;
+
+while (y < blockY + blockSize)
+{
+    int x = blockX;
+
+    while (x < blockX + blockSize)
+    {
+        img.pic[y][x][0] = 0;
+        img.pic[y][x][1] = 255;
+        img.pic[y][x][2] = 0;
+
+        x++;
+    }
+
+    y++;
+}
+        while (y <= 500)
+        {
+            x = 0;
+
+            while (x <= 250)
+            {
+                img.pic[y][x][0] = 150;
+                img.pic[y][x][1] = 150;
+                img.pic[y][x][2] = 150;
+
+                x++;
+            }
+
+            y += cellSize;
+        }
+
+        // Display picture
+        if (!display(img, 60))
+        {
+            running = false;
+        }
+
+        // Quit using Q
+        if (is_key_pressed('Q'))
+        {
+            close_display();
+            running = false;
+        }
+    }
+
+    return 0;
+}
+
+
+
+/*
+Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
+g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
+./tetris_app.exe
+
+Build and run on macOS:
+g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
+./tetris_app
+
+Build and run on Linux:
+g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
+./tetris_app
+*/
