@@ -1,4 +1,6 @@
 
+// Roll number: bscs26114
+
 #include "picture.h"
 #include "helper.h"
 #include <iostream>
@@ -15,9 +17,11 @@ int main()
     cout << "Q: quit\n";
 
     bool running = true;
-int blockX = 100;
-int blockY = 0;
-int blockSize = 25;
+
+    int blockX = 100;
+    int blockY = 0;
+    int blockSize = 25;
+
     while (running)
     {
         // Draw dark background
@@ -32,17 +36,14 @@ int blockSize = 25;
                 img.pic[y][x][0] = 20;
                 img.pic[y][x][1] = 20;
                 img.pic[y][x][2] = 20;
-
                 x++;
             }
 
             y++;
         }
 
-        // Draw Tetris board
+        // Draw vertical grid lines
         int cellSize = 25;
-
-        // Vertical lines
         int x = 0;
 
         while (x <= 250)
@@ -54,33 +55,15 @@ int blockSize = 25;
                 img.pic[y][x][0] = 150;
                 img.pic[y][x][1] = 150;
                 img.pic[y][x][2] = 150;
-
                 y++;
             }
 
             x += cellSize;
         }
 
-        // Horizontal lines
+        // Draw horizontal grid lines
         y = 0;
-// Draw first Tetris block
- y = blockY;
 
-while (y < blockY + blockSize)
-{
-    int x = blockX;
-
-    while (x < blockX + blockSize)
-    {
-        img.pic[y][x][0] = 0;
-        img.pic[y][x][1] = 255;
-        img.pic[y][x][2] = 0;
-
-        x++;
-    }
-
-    y++;
-}
         while (y <= 500)
         {
             x = 0;
@@ -90,14 +73,31 @@ while (y < blockY + blockSize)
                 img.pic[y][x][0] = 150;
                 img.pic[y][x][1] = 150;
                 img.pic[y][x][2] = 150;
-
                 x++;
             }
 
             y += cellSize;
         }
 
-        // Display picture
+        // Draw green block
+        y = blockY;
+
+        while (y < blockY + blockSize)
+        {
+            x = blockX;
+
+            while (x < blockX + blockSize)
+            {
+                img.pic[y][x][0] = 0;
+                img.pic[y][x][1] = 255;
+                img.pic[y][x][2] = 0;
+                x++;
+            }
+
+            y++;
+        }
+
+        // Display game
         if (!display(img, 60))
         {
             running = false;
@@ -113,6 +113,8 @@ while (y < blockY + blockSize)
 
     return 0;
 }
+
+
 
 
 
