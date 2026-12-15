@@ -21,7 +21,8 @@ int main()
     int blockX = 100;
     int blockY = 0;
     int blockSize = 25;
-
+double lastFallTime = get_time();
+double fallDelay = 0.5;
     while (running)
     {
         // Draw dark background
@@ -97,6 +98,11 @@ int main()
             y++;
         }
 
+if (get_time() - lastFallTime >= fallDelay)
+{
+    blockY = blockY + 25;
+    lastFallTime = get_time();
+}
         // Display game
         if (!display(img, 60))
         {
