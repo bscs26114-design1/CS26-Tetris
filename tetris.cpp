@@ -20,7 +20,7 @@ int main()
 
     int blockX = 100;
     int blockY = 0;
-    int blockSize = 25;
+    int blockSize  = 25;
 double lastFallTime = get_time();
 double fallDelay = 0.5;
     while (running)
@@ -80,6 +80,46 @@ double fallDelay = 0.5;
             y += cellSize;
         }
 
+ if (is_key_pressed('A'))
+        {
+            if (blockX - 25 >= 0)
+            {
+                blockX = blockX - 25;
+            }
+        }
+
+        if (is_key_pressed('D'))
+        {
+            if (blockX + 25 <= 200)
+            {
+                blockX = blockX + 25;
+            }
+        }
+
+
+if (get_time() - lastFallTime >= fallDelay)
+{
+    if (blockY <= 450)
+    {
+        blockY = blockY + 25;
+    }
+
+    lastFallTime = get_time();
+}
+if (blockX > 225)
+{
+    blockX = 225;
+}
+
+if (blockX < 0)
+{
+    blockX = 0;
+}
+
+if (blockY > 475)
+{
+    blockY = 475;
+}
         // Draw green block
         y = blockY;
 
@@ -98,11 +138,7 @@ double fallDelay = 0.5;
             y++;
         }
 
-if (get_time() - lastFallTime >= fallDelay)
-{
-    blockY = blockY + 25;
-    lastFallTime = get_time();
-}
+
         // Display game
         if (!display(img, 60))
         {
