@@ -8,7 +8,85 @@
 using namespace std;
 
 Picture img;
+int blockX = 100;
+int blockY = 0;
 
+void drawSquare(int x, int y)
+{
+    int row = 0;
+
+    while (row < 25)
+    {
+        int col = 0;
+
+        while (col < 25)
+        {
+            img.pic[y + row][x + col][0] = 0;
+            img.pic[y + row][x + col][1] = 255;
+            img.pic[y + row][x + col][2] = 0;
+
+            col++;
+        }
+
+        row++;
+    }
+}
+void drawI()
+{
+    drawSquare(blockX, blockY);
+    drawSquare(blockX + 25, blockY);
+    drawSquare(blockX + 50, blockY);
+    drawSquare(blockX + 75, blockY);
+}
+void drawO()
+{
+    drawSquare(blockX, blockY);
+    drawSquare(blockX + 25, blockY);
+
+    drawSquare(blockX, blockY + 25);
+    drawSquare(blockX + 25, blockY + 25);
+}
+void drawT()
+{
+    drawSquare(blockX + 25, blockY);
+
+    drawSquare(blockX, blockY + 25);
+    drawSquare(blockX + 25, blockY + 25);
+    drawSquare(blockX + 50, blockY + 25);
+}
+void drawL()
+{
+    drawSquare(blockX, blockY);
+    drawSquare(blockX, blockY + 25);
+    drawSquare(blockX, blockY + 50);
+
+    drawSquare(blockX + 25, blockY + 50);
+}
+void drawJ()
+{
+    drawSquare(blockX + 25, blockY);
+    drawSquare(blockX + 25, blockY + 25);
+    drawSquare(blockX + 25, blockY + 50);
+
+    drawSquare(blockX, blockY + 50);
+}
+void drawS()
+{
+    drawSquare(blockX + 25, blockY);
+    drawSquare(blockX + 50, blockY);
+
+    drawSquare(blockX, blockY + 25);
+    drawSquare(blockX + 25, blockY + 25);
+}
+void drawZ()
+{
+    drawSquare(blockX, blockY);
+    drawSquare(blockX + 25, blockY);
+
+    drawSquare(blockX + 25, blockY + 25);
+    drawSquare(blockX + 50, blockY + 25);
+}
+int currentShape = 0;
 int main()
 {
     img.W = 300;
@@ -17,145 +95,150 @@ int main()
     cout << "Q: quit\n";
 
     bool running = true;
-
-    int blockX = 100;
-    int blockY = 0;
-    int blockSize  = 25;
 double lastFallTime = get_time();
 double fallDelay = 0.5;
-    while (running)
+
+while (running)
+{
+    // Clear background
+    int y = 0;
+    int x = 0;
+
+    while (y < img.H)
     {
-        // Draw dark background
-        int y = 0;
+        x = 0;
 
-        while (y < img.H)
+        while (x < img.W)
         {
-            int x = 0;
+            img.pic[y][x][0] = 20;
+            img.pic[y][x][1] = 20;
+            img.pic[y][x][2] = 20;
 
-            while (x < img.W)
-            {
-                img.pic[y][x][0] = 20;
-                img.pic[y][x][1] = 20;
-                img.pic[y][x][2] = 20;
-                x++;
-            }
-
-            y++;
+            x++;
         }
 
-        // Draw vertical grid lines
-        int cellSize = 25;
-        int x = 0;
+        y++;
+    }
 
-        while (x <= 250)
-        {
-            y = 0;
+    // Draw vertical grid lines
+    int cellSize = 25;
+    x = 0;
 
-            while (y <= 500)
-            {
-                img.pic[y][x][0] = 150;
-                img.pic[y][x][1] = 150;
-                img.pic[y][x][2] = 150;
-                y++;
-            }
-
-            x += cellSize;
-        }
-
-        // Draw horizontal grid lines
+    while (x <= 250)
+    {
         y = 0;
 
         while (y <= 500)
         {
-            x = 0;
-
-            while (x <= 250)
-            {
-                img.pic[y][x][0] = 150;
-                img.pic[y][x][1] = 150;
-                img.pic[y][x][2] = 150;
-                x++;
-            }
-
-            y += cellSize;
-        }
-
- if (is_key_pressed('A'))
-        {
-            if (blockX - 25 >= 0)
-            {
-                blockX = blockX - 25;
-            }
-        }
-
-        if (is_key_pressed('D'))
-        {
-            if (blockX + 25 <= 200)
-            {
-                blockX = blockX + 25;
-            }
-        }
-
-
-if (get_time() - lastFallTime >= fallDelay)
-{
-    if (blockY <= 450)
-    {
-        blockY = blockY + 25;
-    }
-
-    lastFallTime = get_time();
-}
-if (blockX > 225)
-{
-    blockX = 225;
-}
-
-if (blockX < 0)
-{
-    blockX = 0;
-}
-
-if (blockY > 475)
-{
-    blockY = 475;
-}
-        // Draw green block
-        y = blockY;
-
-        while (y < blockY + blockSize)
-        {
-            x = blockX;
-
-            while (x < blockX + blockSize)
-            {
-                img.pic[y][x][0] = 0;
-                img.pic[y][x][1] = 255;
-                img.pic[y][x][2] = 0;
-                x++;
-            }
-
+            img.pic[y][x][0] = 150;
+            img.pic[y][x][1] = 150;
+            img.pic[y][x][2] = 150;
             y++;
         }
 
+        x += cellSize;
+    }
 
-        // Display game
-        if (!display(img, 60))
+    // Draw horizontal grid lines
+    y = 0;
+
+    while (y <= 500)
+    {
+        x = 0;
+
+        while (x <= 250)
         {
-            running = false;
+            img.pic[y][x][0] = 150;
+            img.pic[y][x][1] = 150;
+            img.pic[y][x][2] = 150;
+            x++;
         }
 
-        // Quit using Q
-        if (is_key_pressed('Q'))
+        y += cellSize;
+    }
+
+    // Change shape
+    if (is_key_pressed('S'))
+    {
+        currentShape++;
+
+        if (currentShape > 6)
         {
-            close_display();
-            running = false;
+            currentShape = 0;
         }
     }
 
-    return 0;
-}
+    // Move left
+    if (is_key_pressed('A'))
+    {
+        if (blockX > 0)
+        {
+            blockX = blockX - 25;
+        }
+    }
 
+    // Move right
+    if (is_key_pressed('D'))
+    {
+       if (currentShape == 0)
+{
+    if (blockX < 150)
+        blockX = blockX + 25;
+}
+else if (currentShape == 1)
+{
+    if (blockX < 200)
+        blockX = blockX + 25;
+}
+else
+{
+    if (blockX < 175)
+        blockX = blockX + 25;
+}
+    }
+
+    // Automatic falling
+    if (get_time() - lastFallTime >= fallDelay)
+    {
+        if (blockY < 450)
+        {
+            blockY = blockY + 25;
+        }
+
+        lastFallTime = get_time();
+    }
+
+    // Draw selected shape
+    if (currentShape == 0)
+        drawI();
+    else if (currentShape == 1)
+        drawO();
+    else if (currentShape == 2)
+        drawT();
+    else if (currentShape == 3)
+        drawL();
+    else if (currentShape == 4)
+        drawJ();
+    else if (currentShape == 5)
+        drawS();
+    else if (currentShape == 6)
+        drawZ();
+
+    // Display game
+    if (!display(img, 60))
+    {
+        running = false;
+    }
+
+    // Quit using Q
+    if (is_key_pressed('Q'))
+    {
+        close_display();
+        running = false;
+    }
+}
+return 0;
+}
 
 
 
